@@ -1,0 +1,29 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: docker:stable
+  services:
+    - docker:dind
+  script:
+    - cp .env.deploy .env
+    - docker compose build
+  tags:
+    - app-111
+  only:
+    - develop
+
+deploy:
+  stage: deploy
+  image: ubuntu:22.04
+  services:
+    - docker:dind
+  script:
+    - cp .env.deploy .env
+    - docker compose up -d --force-recreate
+  tags:
+    - app-111
+  only:
+    - develop

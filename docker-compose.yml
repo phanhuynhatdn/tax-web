@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  accouting-fe:
+    container_name: accouting-fe
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - ${VITE_PORT}:${VITE_PORT}
+    volumes:
+     - ./.env:/app/.env
+    deploy:
+      resources:
+       limits:
+         cpus: "1"
+         memory: 2G
